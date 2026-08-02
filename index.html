@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- METAS NATIVAS PARA TELA CHEIA COMPATÍVEL COM SAFARI NO IPHONE -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Interactive Story</title>
+    
+    <style>
+        /* Força a página inteira do navegador a ser o livro em tela cheia total */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            overflow: hidden;
+        }
+
+        .h-wrapper {
+            position: relative;
+            width: 100vw; /* Ocupa 100% da largura da tela no GitHub Pages */
+            height: 100vh; /* Ocupa 100% da altura da tela no GitHub Pages */
+            background-color: #000000;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            user-select: none;
+            -webkit-user-select: none;
+            box-sizing: border-box;
+        }
+        
+        .h-page-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .h-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: none; /* Sistema de exibição robusto */
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 6%;
+        }
+
+        /* Força a exibição apenas da página activa */
+        .h-slide.h-active {
+            display: flex !important;
+        }
+
+        .h-text {
+            color: #ffffff;
+            font-size: clamp(16px, 4vw, 54px);
+            text-align: center;
+            max-width: 80%;
+            text-shadow: 3px 3px 15px #000000, -3px -3px 15px #000000;
+            line-height: 1.4;
+            padding: 15px 30px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Botões Globais */
+        .h-btn {
+            position: absolute;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.1s ease, background-color 0.2s;
+        }
+
+        .h-btn:hover {
+            background: rgba(255, 255, 255, 0.45) !important;
+        }
+
+        /* Efeito mecânico de esmagar ao clicar */
+        .h-btn:active {
+            transform: scale(0.85) !important;
+            background: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        /* Posição das Setas */
+        .h-arrow {
+            top: 50%;
+            margin-top: -35px;
+            width: clamp(45px, 8vw, 90px);
+            height: clamp(45px, 8vw, 90px);
+        }
+        
+        .h-prev { left: 4%; }
+        .h-next { right: 4%; }
+
+        /* Posição do Fullscreen */
+        .h-fs-toggle {
+            top: 4%;
+            right: 4%;
+            width: clamp(35px, 6vw, 65px);
+            height: clamp(35px, 6vw, 65px);
+        }
+
+        /* Ícones */
+        .h-btn svg {
+            width: 55%;
+            height: 55%;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Classe para ocultar elements */
+        .h-hide {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="h-wrapper" id="hBookContainer">
+    <div class="h-page-container">
+        
+        <!-- Botão de Tela Cheia -->
+        <button class="h-btn h-fs-toggle" id="hFullscreenTrigger" type="button">
+            <svg id="hFsIcon" viewBox="0 0 24 24">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+        </button>
+
+        <!-- Botões de Navegação -->
+        <button class="h-btn h-arrow h-prev h-hide" id="hBtnPrev" type="button">
+            <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        
+        <button class="h-btn h-arrow h-next" id="hBtnNext" type="button">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <!-- 12 Páginas do Livro com suas imagens originais intactas -->
+        <div class="h-slide h-active" style="background-image: url('https://www.bluey.tv/wp-content/uploads/2024/03/Long-2048x1152.png');">
+            <p class="h-text"> Once upon a time, in a magical land full of bright colors...</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://www.bluey.tv/wp-content/uploads/2024/03/Long-2048x1152.png');">
+            <p class="h-text"> A little adventurer decided to explore the deep green forest.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text"> Looking up, the sky was full of glowing, dancing stars.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text">Page 4: By the river, a friendly creature was waiting with a smile.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text">Page 5: Together, they walked through the giant, ancient trees.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text">Page 6: They found a hidden valley where flowers sang sweet melodies.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text">Page 7: The mist cleared, revealing a sparkling golden path ahead.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text">Page 8: High in the mountains, the wind told stories of old times.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text">Page 9: They rested on a warm beach, watching the blue ocean waves.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text">Page 10: Every leaf in the forest seemed to hold a small secret.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text">Page 11: It was time to say goodbye to their new magical friends.</p>
+        </div>
+        <div class="h-slide" style="background-image: url('https://unsplash.com');">
+            <p class="h-text">Page 12: Back home in bed, ready to dream about the next big adventure. The End.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- Script Original Completamente Fechado e Corrigido -->
+<script>
+    (function() {
+        var elContainer = document.getElementById('hBookContainer');
+        var slides = elContainer.getElementsByClassName('h-slide');
+        var btnPrev = document.getElementById('hBtnPrev');
+        var btnNext = document.getElementById('hBtnNext');
+        var btnFs = document.getElementById('hFullscreenTrigger');
+        var iconFs = document.getElementById('hFsIcon');
+        var current = 0;
+        var totalSlides = slides.length;
+
+        function refreshView() {
+            for (var i = 0; i < totalSlides; i++) {
+                slides[i].className = "h-slide";
+            }
+            slides[current].className = "h-slide h-active";
+
+            if (current === 0) {
+                btnPrev.className = "h-btn h-arrow h-prev h-hide";
+            } else {
+                btnPrev.className = "h-btn h-arrow h-prev";
+            }
+
+            if (current === totalSlides - 1) {
+                btnNext.className = "h-btn h-arrow h-next h-hide";
+            } else {
+                btnNext.className = "h-btn h-arrow h-next";
+            }
+        }
+
+        btnNext.onclick = function(e) {
+            if (current < totalSlides - 1) {
+                current++;
+                refreshView();
+            }
+        };
+
+        btnPrev.onclick = function(e) {
+            if (current > 0) {
+                current--;
+                refreshView();
+            }
+        };
+
+        // Escuta perfeitamente as setas físicas do teclado (Direita e Esquerda)
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === 'Right') {
+                if (current < totalSlides - 1) {
+                    current++;
+                    refreshView();
+                }
+            } else if (event.key === 'ArrowLeft' || event.key === 'Left') {
+                if (current > 0) {
+                    current--;
+                    refreshView();
+                }
+            }
+        });
+
+        // Motor de Fullscreen original completo rodando no elemento raiz da página livre do GitHub
+        btnFs.onclick = function() {
+            var doc = window.document;
+            var docEl = document.documentElement;
+
+            var requestFS = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.mozRequestFullScreen || docEl.msRequestFullscreen;
+            var cancelFS = doc.exitFullscreen || doc.webkitExitFullscreen || doc.mozCancelFullScreen || doc.msExitFullscreen;
+
