@@ -1,45 +1,62 @@
-<!-- Estilos Originais e Perfeitos - Padrão Horizontal 16:9 Fixo -->
-<style>
-    .h-wrapper {
-        position: relative;
-        width: 100%;
-        max-width: 100vw; /* Garante o mesmo tamanho aprovado sem vazar espaço preto */
-        height: auto;
-        aspect-ratio: 16 / 9 !important; /* Proporção rígida travada */
-        background-color: #000000;
-        overflow: hidden;
-        font-family: 'Georgia', serif;
-        user-select: none;
-        -webkit-user-select: none;
-        margin: 0 auto;
-        box-sizing: border-box;
-    }
-    .h-page-container {
-        width: 100%;
-        height: 100%;
-        position: relative;
-    }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- METAS NATIVAS PARA TELA CHEIA COMPATÍVEL COM SAFARI NO IPHONE -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Interactive Story</title>
+    
+    <style>
+        /* Força a página inteira do navegador a ser o livro em tela cheia total */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            overflow: hidden;
+        }
 
-    .h-slide {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        display: none; /* Sistema de exibição robusto */
-        flex-direction: column;
-        justify-content: flex-end;
-        align-items: center;
-        padding-bottom: 6%;
-    }
+        .h-wrapper {
+            position: relative;
+            width: 100vw; /* Ocupa 100% da largura da tela no GitHub Pages */
+            height: 100vh; /* Ocupa 100% da altura da tela no GitHub Pages */
+            background-color: #000000;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            user-select: none;
+            -webkit-user-select: none;
+            box-sizing: border-box;
+        }
+        
+        .h-page-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
 
-    /* Força a exibição apenas da página activa */
-    .h-slide.h-active {
-        display: flex !important;
-    }
+        .h-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: none; /* Sistema de exibição robusto */
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 6%;
+        }
+
+        /* Força a exibição apenas da página activa */
+        .h-slide.h-active {
+            display: flex !important;
+        }
 
     .h-text {
         color: #ffffff;
