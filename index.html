@@ -37,21 +37,22 @@
             position: relative;
         }
 
-        .h-slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            display: none; /* Sistema de exibição robusto */
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            padding-bottom: 6%;
-        }
+    .h-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: 100% 100% !important; /* ISSO FAZ AJUSTAR NO ANDROID E IPHONE SQUISH */
+        background-position: center;
+        background-repeat: no-repeat;
+        display: none; /* Sistema de exibição robusto */
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding-bottom: 6%;
+    }
+
 
         /* Força a exibição apenas da página activa */
         .h-slide.h-active {
